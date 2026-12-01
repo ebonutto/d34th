@@ -1,15 +1,14 @@
-#ifndef FAMINE_H
-#define FAMINE_H
+#ifndef D34TH_H
+#define D34TH_H
 
 /* Includes */
 #include <dirent.h> // struct dirent
 #include <elf.h> // ElfN_Ehdr, ElfN_Phdr
-#include <stdbool.h> // bool
 #include <stddef.h> // size_t
 #include <stdint.h> // uintN_t
 
 /* Macros */
-#define SIGNATURE "FAMINE"
+#define SIGNATURE "No more running for me, dawg. The reaper's finally calling my name."
 #define SIGNATURE_SIZE (sizeof(SIGNATURE) - 1)
 
 #ifdef VERBOSE

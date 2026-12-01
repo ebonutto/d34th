@@ -1,7 +1,6 @@
-#include "famine.h"
+#include "d34th.h"
 
 #include <elf.h> // EI_NIDENT, EI_CLASS, EI_DATA, EI_MAGN, ELFCLASSN, ELFDATA2LSB, ELFMAGN
-#include <stdbool.h> // bool, false, true
 
 bool is_valid_elf(t_file *file)
 {

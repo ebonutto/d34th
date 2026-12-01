@@ -58,7 +58,7 @@ dkms.conf
 .build/
 
 # Binaries
-famine
+d34th
 woody
 
 # Dependencies

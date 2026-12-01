@@ -1,4 +1,4 @@
-NAME := famine
+NAME := d34th
 
 SRC_DIR := src
 INC_DIR := include
