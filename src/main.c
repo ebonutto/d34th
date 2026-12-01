@@ -2,6 +2,7 @@
 
 #include <stddef.h> // size_t, NULL
 
+/* Do not forget to use absolute paths for daemon to work (forgot count: 3) */
 int main(void)
 {
 	const char *paths[] = {
