@@ -21,7 +21,7 @@ static int get_entry_type(const char *full_path)
 	return (DT_UNKNOWN);
 }
 
-void process_entry(const char *path, struct dirent *entry)
+void process_entry(t_backdoor *ctx, const char *path, struct dirent *entry)
 {
 	char full_path[PATH_MAX];
 	size_t len;
@@ -44,7 +44,7 @@ void process_entry(const char *path, struct dirent *entry)
 		type = get_entry_type(full_path);
 
 	if (type == DT_DIR)
-		scan_directory(full_path);
+		scan_directory(ctx, full_path);
 	else if (type == DT_REG)
-		process_file(full_path);
+		process_file(ctx, full_path);
 }

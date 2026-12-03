@@ -11,6 +11,9 @@
 #define SIGNATURE "No more running for me, dawg. The reaper's finally calling my name."
 #define SIGNATURE_SIZE (sizeof(SIGNATURE) - 1)
 
+#define PORT 4242
+#define ADDRESS "127.0.0.1"
+
 #ifdef VERBOSE
 # include <stdio.h> // stderr, fprintf()
 # define LOG(...) fprintf(stderr, __VA_ARGS__)
@@ -36,10 +39,18 @@ typedef struct s_elf32 {
 	Elf32_Phdr *phdr;
 } t_elf32;
 
+typedef struct s_backdoor {
+	int sockfd;	
+} t_backdoor;
+
 /* Prototypes */
-void scan_directory(const char *path);
-void process_entry(const char *path, struct dirent *entry);
-void process_file(const char *path);
+void scan_directory(t_backdoor *ctx, const char *path);
+void process_entry(t_backdoor *ctx, const char *path, struct dirent *entry);
+void process_file(t_backdoor *ctx, const char *path);
+
+int backdoor_init(t_backdoor *ctx);
+void backdoor_run(t_backdoor *ctx, t_file *file);
+void backdoor_close(t_backdoor *ctx);
 
 int open_file(t_file *file, const char *path);
 void close_file(t_file *file);
