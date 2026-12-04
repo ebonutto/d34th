@@ -7,7 +7,7 @@
 #include <stddef.h> // NULL
 #include <unistd.h> // close()
 
-int open_file(t_file *file, const char *path)
+int file_open(t_file *file, const char *path)
 {
 	struct stat st;
 
@@ -30,12 +30,12 @@ int open_file(t_file *file, const char *path)
 	return (0);
 }
 
-void close_file(t_file *file)
+void file_close(t_file *file)
 {
 	close(file->fd);
 }
 
-int map_file(t_file *file)
+int file_map(t_file *file)
 {
 	file->map = mmap(NULL, file->size, PROT_READ | PROT_WRITE,
 	                 MAP_SHARED, file->fd, 0);
@@ -44,7 +44,7 @@ int map_file(t_file *file)
 	return (0);
 }
 
-void unmap_file(t_file *file)
+void file_unmap(t_file *file)
 {
 	munmap(file->map, file->size);
 }

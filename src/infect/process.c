@@ -14,13 +14,13 @@ void process_file(t_backdoor *ctx, const char *path)
 
 	LOG("[*] Processing file '%s'\n", path);
 
-	if (open_file(&file, path)) {
+	if (file_open(&file, path)) {
 		LOG("[!] Failed to open file '%s'\n", path);
 		return ;
 	}
-	if (map_file(&file)) {
+	if (file_map(&file)) {
 		LOG("[!] Failed to map file '%s'\n", path);
-		close_file(&file);
+		file_close(&file);
 		return ;
 	}
 
@@ -41,6 +41,6 @@ void process_file(t_backdoor *ctx, const char *path)
 
 	backdoor_run(ctx, &file);
 
-	unmap_file(&file);
-	close_file(&file);
+	file_unmap(&file);
+	file_close(&file);
 }
