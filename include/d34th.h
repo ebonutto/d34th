@@ -52,10 +52,10 @@ int backdoor_init(t_backdoor *ctx);
 void backdoor_run(t_backdoor *ctx, t_file *file);
 void backdoor_close(t_backdoor *ctx);
 
-int open_file(t_file *file, const char *path);
-void close_file(t_file *file);
-int map_file(t_file *file);
-void unmap_file(t_file *file);
+int file_open(t_file *file, const char *path);
+void file_close(t_file *file);
+int file_map(t_file *file);
+void file_unmap(t_file *file);
 
 bool is_file_infected(t_file *file);
 bool is_valid_elf(t_file *file);
