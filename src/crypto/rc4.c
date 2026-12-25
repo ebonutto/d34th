@@ -13,9 +13,9 @@ void rc4_init(t_rc4_ctx *ctx, const uint8_t *key, size_t key_len)
 		ctx->s[i] = i;
 
 	uint8_t j = 0;
-	for (int i = 0; i < 256) {
-		j = (uint8_t)(j + ctx->S[i] + key[i % key_len]);
-		swap(&ctx->S[i], &ctx->S[j]);
+	for (int i = 0; i < 256; i++) {
+		j = (uint8_t)(j + ctx->s[i] + key[i % key_len]);
+		swap(&ctx->s[i], &ctx->s[j]);
 	}
 
 	ctx->i = 0;
