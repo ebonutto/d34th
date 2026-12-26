@@ -24,7 +24,7 @@ void process_file(t_backdoor *ctx, const char *path)
 		return ;
 	}
 
-	if (is_file_infected(&file))
+	if (is_infected(&file))
 		LOG("[=] File already infected, skipped\n");
 	else if (is_valid_elf(&file)) {
 		LOG("[+] Valid ELF file detected\n");
