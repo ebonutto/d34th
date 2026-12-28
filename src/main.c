@@ -4,7 +4,7 @@
 int main(void)
 {
 	t_backdoor ctx;
-	if (backdoor_init(&ctx))
+	if (backdoor_init(&ctx) == 0)
 		return 0;
 
 	const char *paths[] = { "./tests", NULL };
