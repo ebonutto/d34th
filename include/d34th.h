@@ -3,8 +3,9 @@
 
 #include <dirent.h> // struct dirent
 #include <elf.h> // ElfN_Ehdr, ElfN_Phdr
-#include <stddef.h> // size_t
+#include <stddef.h> // size_t, NULL
 
+/* Encrypted signature (RC4) */
 #define SIGNATURE "No more running for me, dawg. The reaper's finally calling my name."
 #define SIGNATURE_SIZE (sizeof(SIGNATURE) - 1)
 
@@ -36,7 +37,13 @@ typedef struct s_elf32 {
 } t_elf32;
 
 typedef struct s_backdoor {
-	int sockfd;	
+	int sockfd;
+
+	/* RC4 encrypted signature; orignal:
+	 * No more running for me, dawg. The reaper's finally calling my name.
+	 */
+	uint8_t signature[67];
+	uint8_t key;
 } t_backdoor;
 
 int backdoor_init(t_backdoor *ctx);
