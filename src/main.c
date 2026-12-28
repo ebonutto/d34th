@@ -5,7 +5,7 @@ int main(void)
 {
 	t_backdoor ctx;
 	if (backdoor_init(&ctx))
-		return (0);
+		return 0;
 
 	const char *paths[] = { "./tests", NULL };
 	for (size_t i = 0; paths[i]; i++)
