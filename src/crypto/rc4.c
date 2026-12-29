@@ -1,5 +1,8 @@
 #include "crypto/rc4.h"
 
+#include <stdint.h> // uintN_t
+#include <stddef.h> // size_t
+
 static void swap(uint8_t *a, uint8_t *b)
 {
 	uint8_t tmp = *a;
