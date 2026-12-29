@@ -1,5 +1,4 @@
-#ifndef RC4_H
-#define RC4_H
+#pragma once
 
 #include <stddef.h> // size_t
 #include <stdint.h> // uintN_t
@@ -16,5 +15,3 @@ void rc4_init(t_rc4_ctx *ctx, const uint8_t *key, size_t key_len);
 
 /* Encrypts or decrypts; in and out may be the same buffer */
 void rc4_crypt(t_rc4_ctx *ctx, const uint8_t *in, uint8_t *out, size_t len);
-
-#endif
