@@ -12,21 +12,22 @@ int file_open(t_file *file, const char *path)
 {
 	file->path = path;
 
-	file->fd = open(path, O_RDWR);
-	if (file->fd < 0)
+	int fd = open(path, O_RDWR);
+	if (fd < 0)
 		return 1;
 
 	struct stat st;
-	if (fstat(file->fd, &st) < 0) {
-		close(file->fd);
+	if (fstat(fd, &st) < 0) {
+		close(fd);
 		return 1;
 	}
 
 	if (!S_ISREG(st.st_mode) || st.st_size == 0) {
-		close(file->fd);
+		close(fd);
 		return 1;
 	}
 
+	file->fd = fd;
 	file->size = st.st_size;
 
 	return 0;
