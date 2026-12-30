@@ -1,4 +1,3 @@
-
 #include "file.h"
 
 #include <sys/mman.h> // MAP_FAILED, MAP_SHARED, PROT_READ, PROT_WRITE, munmap(), mmap()
