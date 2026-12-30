@@ -13,16 +13,16 @@ int file_open(t_file *file, const char *path)
 	file->path = path;
 
 	int fd = open(path, O_RDWR);
-	if (fd < 0)
+	if (fd == -1)
 		return 1;
 
 	struct stat st;
-	if (fstat(fd, &st) < 0) {
+	if (fstat(fd, &st) == -1) {
 		close(fd);
 		return 1;
 	}
 
-	if (!S_ISREG(st.st_mode) || st.st_size == 0) {
+	if (!S_ISREG(st.st_mode) || st.st_size <= 0) {
 		close(fd);
 		return 1;
 	}
